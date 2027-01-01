@@ -1,14 +1,13 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 const navLinks = [
-  { name: "HOME", path: "/" },
-  { name: "ABOUT", path: "/about" },
-  { name: "CATALOG", path: "/catalog" },
-  { name: "REVIEW", path: "/review" },
-  { name: "CONTACT", path: "/contact" },
+  { name: "HOME", path: "/#home" },
+  { name: "ABOUT", path: "/#about" },
+  { name: "CATALOG", path: "/#catalog" },
+  { name: "REVIEW", path: "/#review" },
+  { name: "CONTACT", path: "/#contact" },
 ];
 
 const Navbar = ({ theme = "dark" }) => {
@@ -39,13 +38,13 @@ const adaptiveColor =
 
         {/* LOGO */}
 
-        <Link
-          to="/"
+        <a
+          href="#home"
           className={`text-base sm:text-lg font-semibold
             tracking-wide shrink-0 ${adaptiveColor}`}
         >
           ELvora
-        </Link>
+        </a>
 
 
         {/* DESKTOP NAVIGATION */}
@@ -82,9 +81,9 @@ const adaptiveColor =
               }}
               whileHover={{ y: -3, opacity: 0.6 }}
             >
-              <Link to={item.path}>
+              <a href={item.path}>
                 {item.name}
-              </Link>
+              </a>
             </motion.div>
           ))}
         </motion.div>
@@ -138,12 +137,13 @@ const adaptiveColor =
             {/* CLOSE BUTTON */}
 
             <motion.button
+            type="button"
               initial={{ opacity: 0, rotate: -90 }}
               animate={{ opacity: 1, rotate: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="absolute top-5 right-5
+              className="absolute z-20 top-5 right-5
                 sm:top-7 sm:right-8
                 text-4xl font-light cursor-pointer
                 hover:rotate-90 transition-transform duration-300"
@@ -194,8 +194,8 @@ const adaptiveColor =
                     }}
                     whileHover={{ x: 12, opacity: 0.5 }}
                   >
-                    <Link
-                      to={item.path}
+                    <a
+                      href={item.path}
                       onClick={() => setMenuOpen(false)}
                       className="text-3xl sm:text-4xl
                         md:text-5xl lg:text-6xl
@@ -203,7 +203,7 @@ const adaptiveColor =
                         cursor-pointer"
                     >
                       {item.name}
-                    </Link>
+                    </a>
                   </motion.div>
                 ))}
               </motion.div>

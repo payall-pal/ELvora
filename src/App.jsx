@@ -4,23 +4,47 @@ import Navbar from "./components/navbar"
 import Home from "./home"
 import About from "./about"
 import Contact from "./Contact"
-import Catalog from "./Catalog";
+import Catalog from "./Catalog"
 import Review from "./Review"
+import PropertyDetails from "./components/PropertyDetails"
 
-function App() {
+function MainWebsite() {
   return (
-    <BrowserRouter>
-      <Navbar />
+    <>
+    <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/catalog" element={<Catalog />} />
-        <Route path="/review" element={<Review />} />
-      </Routes>
-    </BrowserRouter>
+    <section id="home">
+      <Home />
+    </section>
+
+    <section id="about">
+      <About />
+    </section>
+
+    <section id="catalog">
+      <Catalog />
+    </section>
+
+    <section id="review">
+      <Review />
+    </section>
+
+    <section id="contact">
+      <Contact />
+    </section>
+    </>
   );
+}
+
+function App(){
+  return(
+    <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<MainWebsite />} />
+      <Route path="/property/:id" element={<PropertyDetails />} />
+    </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App;

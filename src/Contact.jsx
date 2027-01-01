@@ -1,13 +1,12 @@
 
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
 import Navbar from "./components/navbar"
 
 const navLinks = [
-  { name: "HOME", path: "/" },
-  { name: "ABOUT", path: "/about" },
-  { name: "CATALOG", path: "/catalog" },
-  { name: "REVIEW", path: "/review" },
+  { name: "HOME", path: "#home" },
+  { name: "ABOUT", path: "#about" },
+  { name: "CATALOG", path: "#catalog" },
+  { name: "REVIEW", path: "#review" },
 ];
 
 const Contact = () => {
@@ -19,6 +18,25 @@ const Contact = () => {
 
       <Navbar theme="dark" />
 
+
+      {/* Light accent */}
+      <div className="absolute top-[10%] right-[3%]
+  w-[350px] h-[280px]
+  rounded-[45%_55%_60%_40%]
+  bg-[#777777]/25
+  blur-[100px]
+  pointer-events-none
+  -z-0"
+/>
+
+<div className="absolute bottom-[10%] left-[3%]
+  w-[350px] h-[280px]
+  rounded-[45%_55%_60%_40%]
+  bg-[#777777]/25
+  blur-[100px]
+  pointer-events-none
+  -z-0"
+/>
 
       {/* BACKGROUND LIGHTING EFFECT */}
 
@@ -161,9 +179,9 @@ const Contact = () => {
               items-center gap-x-6 gap-y-4">
 
               {navLinks.map((item) => (
-                <Link
+                <a
                   key={item.name}
-                  to={item.path}
+                  href={item.path}
                   className="text-[10px]
                     tracking-[0.2em]
                     text-white/50
@@ -171,7 +189,7 @@ const Contact = () => {
                     transition-colors duration-300"
                 >
                   {item.name}
-                </Link>
+                </a>
               ))}
 
             </div>

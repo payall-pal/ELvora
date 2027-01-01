@@ -1,9 +1,10 @@
 
 import { motion } from "motion/react";
 
+
 const About = () => {
   return (
-    <div className="min-h-screen relative overflow-hidden w-full bg-[#080F1A] px-8 md:px-16 py-12">
+    <div className="min-h-screen relative overflow-hidden w-full bg-[#080F1A] px-8 md:px-16 py-35">
 
         {/* IRREGULAR LIGHT ACCENT */}
 <div className="absolute top-[10%] right-[3%]
@@ -261,6 +262,34 @@ const About = () => {
         <p>Elvora Spaces</p>
         <p>Designed for Living.</p>
       </div>
+
+      {/* Floating circle */}
+      
+
+<a href="#catalog" className="absolute right-10 bottom-30"> 
+  <motion.div
+      animate={{ y: [0, -15, 0] }}
+      transition={{
+        duration: 3,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+      className="w-32 h-32 md:w-40 md:h-40
+        rounded-full bg-[#777777] 
+        flex items-center justify-center 
+        text-center shadow-lg"
+    >
+      <p className="text-sm font-medium text-[#DDF4FF]">
+        For detailed catalog
+        <br />
+        click here 
+      </p>
+    </motion.div>
+
+</a>
+    
+  
+
 
     </div>
   )
